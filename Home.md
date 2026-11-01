@@ -5,13 +5,13 @@ Gewünschte Funktionen (noch nicht im Detail besprochen/beschlossen):
 * Login mit üblichen Funktionen wie z.B. Password Reset
 * Rollen für Antragsteller, Betreuer und Genehmiger
 * Ablauf Steuerung (Antrag -> Genehmigt -> Betreuer zugeordnet -> Durchgeführt -> Dokumentiert)
-* Kalender - freie Termine, Prioritäten, ggf. neuen Termin, Folgetermin, nächster freien Termin mit/ohne Randbedingung wie z.B. Mond, Zeitraum
+* Kalender - freie Termine, Prioritäten, ggf. neuen Termin, Folgetermin, nächster freier Termin mit/ohne Randbedingung wie z.B. Mond, Zeitraum
 * Email Erinnerungen
 * Ankündigungen / Infos
 
-Das konkrete [Pflichtenheft](docs/pflichtenheft.md) befindet sich noch im Aufbau.
+Das konkrete [Pflichtenheft](https://github.com/peter-englmaier/vds-sternwarte/blob/main/docs/pflichtenheft.md) befindet sich noch im Aufbau.
 
-Grundlage dieser Software ist das Schulungsmaterial von [Corey Schafer](https://github.com/CoreyMSchafer/code_snippets/tree/master/Python/Flask_Blog) zu seiner [YouTube Flask Tutorial](https://www.youtube.com/@coreyms/playlists).
+Grundlage dieser Software ist das Schulungsmaterial von [Corey Schafer](https://github.com/CoreyMSchafer/code_snippets/tree/master/Python/Flask_Blog) zu seinem [YouTube Flask Tutorial](https://www.youtube.com/@coreyms/playlists).
 
 Python kann man hier lernen:
 * https://docs.python.org/3/tutorial/
@@ -35,7 +35,7 @@ $ ssh-keygen -t ed25519
 ```
 Ich empfehle keine Passphrase einzugeben, ausser man kann die Sicherheit des Entwickler-PCs nicht garantieren.
 
-Anschliessend befindet sich im `.ssh` Verzeichnis der öffentliche Schlussel in der Datei `id_ed25519.pub`. Die gleichnamige Datei ohne `.pub` extension ist der private Schlüssel.
+Anschliessend befindet sich im `.ssh` Verzeichnis der öffentliche Schlüssel in der Datei `id_ed25519.pub`. Die gleichnamige Datei ohne `.pub` extension ist der private Schlüssel.
 
 [Jetzt einen Github Account anlegen](https://github.com/signup) und dann [hier](https://github.com/settings/key/new) den **öffentlichen** Schlüssel als `Authentication Key`  in euren Github Account hochladen. 
 
@@ -99,7 +99,7 @@ Update pip nur wenn nötig (pip list zeigt eine entsprechende Meldung). Danach w
 
 Die Anleitung für Linux ist ähnlich der bereits o. g. Anleitung für MacOS.
 
-Voraussetzung ist dabei, dass git, github und pyphon bereits installiert sind.
+Voraussetzung ist dabei, dass git, github und python bereits installiert sind.
 
 ```
 cd savefolder
@@ -139,11 +139,11 @@ Der Server ist dann mit diesem Link erreichbar: http://localhost:5000/
 
 Hat sich der Code im Repository geändert, muss man ihn lokal bei sich mit git aktualisieren. Dafür gibt es zwei Möglichkeiten `merge` und `rebase`.
 Wir verwenden `rebase`, weil dadurch die History sauberer aussieht. Weiter ist es nützlich, ev. Änderungen im lokalen
-Verzeichnis mit `stash` zu sichern und anschliessend wieder hinzuzufügen. Am besten setzt man diesee Parameter global:
+Verzeichnis mit `stash` zu sichern und anschliessend wieder hinzuzufügen. Am besten setzt man diese Parameter global:
 
 ```aiignore
    (venv) $ git config --global pull.rebase true
-   (venv) $ git config --global rebase.autostash
+   (venv) $ git config --global rebase.autostash true
 ```
 
 Diese Einstellung gilt dann auf diesem PC dauerhaft für alle Git repositories. Oder man lässt `--global` weg, dann gilt
@@ -182,13 +182,13 @@ Ist die lokale Entwicklungs-Datenbank (Sqlite) kaputt, muss man sie löschen und
 
 Hat man seinen eigenen Github Fork erstellt und lokal einen clone (ausgecheckt), dann kann man Änderungen mit einem PR "einreichen". 
 
-Hat man Änderungen gemacht, kann man diese mit folgenden Befehl auflisten
+Hat man Änderungen gemacht, kann man diese mit folgendem Befehl auflisten
 
 ```
   (venv) $ git status
 ```
 
-Es empfiehlt sich in einem eigenen "Branch" zu arbeiten, aber es ist kein Muss. Wer will kann mit der [git flow Erweiterung installieren](https://skoch.github.io/Git-Workflow/) und damit arbeiten. Die [Anleitung von Atlassian](https://www.atlassian.com/de/git/tutorials/comparing-workflows/gitflow-workflow) ist ganz gut.
+Es empfiehlt sich in einem eigenen "Branch" zu arbeiten, aber es ist kein Muss. Wer will, kann die [git flow Erweiterung installieren](https://skoch.github.io/Git-Workflow/) und damit arbeiten. Die [Anleitung von Atlassian](https://www.atlassian.com/de/git/tutorials/comparing-workflows/gitflow-workflow) ist ganz gut.
 
 Nachdem man lokal einen 'git commit' gemacht hat, kann man diesen in sein eigenes Repository mit 'git push' hochladen. Dann auf github.com einen 'Pull Request' (PR) einreichen. In der Regel werde ich eine Korrektur vorschlagen oder ihr habt selbst noch etwas "vergessen". Ihr könnt dann den Commit lokal noch ergänzen. Mit `git push --force-with-lease` könnt ihr diese Ergänzungen hochladen. Sie sind dann automatisch im Pull Request inkludiert.
 
@@ -210,7 +210,7 @@ posts.delete_post    POST       /post/<int:post_id>/delete
 ...
 ```
 
-Man sieht eine Liste von URL's und den dafür zuständigen Methoden. Z.B. 'main.abort' ist im Modul `main` mit der Methode `about()` realisiert. 
+Man sieht eine Liste von URL's und den dafür zuständigen Methoden. Z.B. 'main.about' ist im Modul `main` mit der Methode `about()` realisiert. 
 
 Noch nützlicher ist die Shell Funktion:
 
@@ -227,9 +227,9 @@ User('admin', 'admin@example.org', 'default.jpg')
 
 ## Datenbank Änderungen und Migrationen
 
-Die Datenbank Struktur wird sich während der Entwicklung immer wieder verändern. Hat man z.B. im Code weitere Datenbank Element hinzugefügt (Spalten/Tabellen), dann muss man ein Migrationsskript erzeugen und mit der Änderung einchecken. Ausserdem muss man die lokale Datenbank auch anpassen, indem man dieses Skript ausführt. Das geht wie folgt:
+Die Datenbank Struktur wird sich während der Entwicklung immer wieder verändern. Hat man z.B. im Code weitere Datenbank Elemente hinzugefügt (Spalten/Tabellen), dann muss man ein Migrationsskript erzeugen und mit der Änderung einchecken. Ausserdem muss man die lokale Datenbank auch anpassen, indem man dieses Skript ausführt. Das geht wie folgt:
 
-Stand der Datenbank aktualiseren (zur Sicherheit)
+Stand der Datenbank aktualisieren (zur Sicherheit)
 ```
 $ flask db upgrade
 ```
@@ -237,14 +237,14 @@ Migrationsscript erzeugen:
 ```
 $ flask db migrate -m "Sinnvolle/knappe Beschreibung"
 ```
-Das erzegute Skript anwenden:
+Das erzeugte Skript anwenden:
 ```
 $ flask db upgrade
 ```
 
-Weitere technische Informationen zur Migration findet man [in der Flask Migrate Dokumentation](https://flask-migrate.readthedocs.io/en/latest/index.html). Benötigt wird insbesondere `flask db migrate` um Änderunngen an der Struktur automatisiert zu erkennen.
+Weitere technische Informationen zur Migration findet man [in der Flask Migrate Dokumentation](https://flask-migrate.readthedocs.io/en/latest/index.html). Benötigt wird insbesondere `flask db migrate` um Änderungen an der Struktur automatisiert zu erkennen.
 
-Wichtig ist, dass nicht mehrere Anpassung gleichzeitig passieren, deshalb sollten alle Änderungen **vorher** mit Peter abgesprochen werden.
+Wichtig ist, dass nicht mehrere Anpassungen gleichzeitig passieren, deshalb sollten alle Änderungen **vorher** mit Peter abgesprochen werden.
 
 ## Testing (Starten der Applikation)
 
